@@ -298,7 +298,7 @@ export const projects: Project[] = [
       { label: "npm", href: "https://www.npmjs.com/package/@jleveneur/agentcfg" },
       {
         label: "GitHub",
-        href: "https://github.com/jleveneur/jleveneur/tree/main/packages/agentcfg"
+        href: "https://github.com/jleveneur/agentcfg"
       }
     ],
     context: {

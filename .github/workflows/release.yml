@@ -12,8 +12,7 @@ name: Release
 # and leaves the pull request open while more merges land. Only the commit
 # types listed without `hidden` in its config open a release: a pull request
 # of `docs`, `test`, `ci` or `chore` alone waits for the next one. Commits
-# that only touch agentcfg, the starter or the template stay out: agentcfg
-# has its own releases (agentcfg-release.yml), and the other two are not
+# that only touch the starter or the template stay out: they are not
 # deployed.
 #
 # It acts as a GitHub App, not with this run's GITHUB_TOKEN: what that token

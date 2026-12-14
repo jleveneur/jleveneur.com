@@ -14,7 +14,6 @@ map around them. It stays out of the starter export, like `deploy/`.
 | `deploy/beszel`                        | monitor.jleveneur.com                           | [deploy.yml](../.github/workflows/deploy.yml)                                                |
 | `deploy/umami`                         | stats.jleveneur.com, stats.hydromag.fr          | [deploy.yml](../.github/workflows/deploy.yml)                                                |
 | `apps/starter` and the shared packages | new repositories, through `bun run new-project` | checked by [starter.yml](../.github/workflows/starter.yml)                                   |
-| `packages/agentcfg`                    | npm, `@jleveneur/agentcfg`                      | [agentcfg-release.yml](../.github/workflows/agentcfg-release.yml)                            |
 
 The VPS also runs Hydromag (hydromag.fr, admin.hydromag.fr), which has its own
 repository, deploy user and `docs/architecture.md`. Uptime Kuma, Beszel and
@@ -54,7 +53,7 @@ flowchart LR
 ## The monorepo
 
 Bun workspaces and Turborepo; [AGENTS.md](../AGENTS.md#2-repository-shape)
-lists the apps and packages and the allowed dependency direction. Three things
+lists the apps and packages and the allowed dependency direction. Two things
 share it:
 
 - **The starter.** `apps/starter`, the packages it uses, `tooling/` and the
@@ -62,7 +61,7 @@ share it:
   oRPC). `bun run new-project <directory>` exports it as a new repository,
   with `templates/next/` replacing the root files that name this repository's
   own projects. [scripts/new-project.ts](../scripts/new-project.ts) leaves out
-  the portfolio, `agentcfg`, `deploy/`, the workflows and this page.
+  the portfolio, `deploy/`, the workflows and this page.
 - **The portfolio.** `apps/portfolio`, a bilingual site (French at `/`,
   English at `/en`) built with `output: "standalone"` and shipped as a Docker
   image ([its Dockerfile](../apps/portfolio/Dockerfile)), the same way as
@@ -70,8 +69,6 @@ share it:
   contact form, a Server Action that sends through Resend. Its environment is
   its own (`src/lib/env.ts`), not `@repo/env`, and its one secret is
   `RESEND_API_KEY`.
-- **agentcfg.** A CLI published to npm, which imports no `@repo/*` package and
-  builds to `dist/` for Node 22.13 and later.
 
 ## Pipelines
 
@@ -86,7 +83,6 @@ flowchart LR
   images --> ghcr[(GHCR)]
   images -->|success| ssh["SSH as deploy"]
   ssh --> vps["VPS: portfolio container,<br/>services, Caddy sites"]
-  tag["tag agentcfg@v*"] --> release["agentcfg release"] --> npm[(npm)]
 ```
 
 - **CI** ([ci.yml](../.github/workflows/ci.yml)): format, lint, typecheck,
@@ -97,18 +93,13 @@ flowchart LR
 - **Starter** ([starter.yml](../.github/workflows/starter.yml)) exports the
   starter on every pull request and checks that the result installs and
   passes its own checks.
-- **agentcfg** ([agentcfg.yml](../.github/workflows/agentcfg.yml)) tests the
-  package when it changes; pushing a tag `agentcfg@v<version>` runs
-  [agentcfg-release.yml](../.github/workflows/agentcfg-release.yml), which
-  publishes to npm through trusted publishing (OIDC, with provenance) and
-  creates the GitHub release. No npm token is stored.
 - **Release** ([release.yml](../.github/workflows/release.yml)) runs once CI
   has passed on `main`. release-please keeps the site's release pull request
   open with the next version, worked out from the Conventional Commits since
   the last release, and its [CHANGELOG.md](../CHANGELOG.md) entry. Merging it
   publishes the GitHub release `site@v<version>`; merging anything else
-  deploys nothing. Commits that only touch agentcfg, the starter or the
-  template stay out ([release-please-config.json](../release-please-config.json)).
+  deploys nothing. Commits that only touch the starter or the template
+  stay out ([release-please-config.json](../release-please-config.json)).
   It acts as a GitHub App, so that CI runs on its pull request and its release
   starts a deploy; the workflow's header says what the App needs.
 - **Deploy** ([deploy.yml](../.github/workflows/deploy.yml)) runs when a site
@@ -289,4 +280,3 @@ goes down cannot report itself: that takes a probe from outside.
 | Portfolio's logs  | `docker compose logs -f` in `/srv/jleveneur`                                             |
 | Change a value    | Edit the local env file, `bash deploy/vps/github-env.sh <file>`, run the Deploy workflow |
 | Restart a service | `docker compose up -d` in `/srv/<service>`                                               |
-| Release agentcfg  | See [packages/agentcfg/README.md](../packages/agentcfg/README.md)                        |

@@ -62,8 +62,7 @@ permissions:
 jobs:
   commit:
     name: Check the commit
-    # Site releases are `site@v<version>`, as release-please-config.json sets;
-    # agentcfg's releases (`agentcfg@v<version>`) are not deployed.
+    # Site releases are `site@v<version>`, as release-please-config.json sets.
     if: >-
       vars.DEPLOY_ENABLED == 'true' &&
       (github.event_name != 'release' || startsWith(github.event.release.tag_name, 'site@v'))
