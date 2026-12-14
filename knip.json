@@ -1,17 +1,14 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
 
-  // Knip infers workspaces from package.json `workspaces` and resolves both entry
-  // points and binaries from package scripts, so nothing here needs declaring
-  // today. Add a `workspaces` entry only when a default proves wrong for a
-  // specific package — config describing things that do not exist is config
-  // nobody validates, and Knip reports redundant patterns as hints.
+  // Knip resolves entry points and binaries from the package scripts and the
+  // Next.js plugin, so nothing here needs declaring.
 
-  // An export used only inside its own file is not dead code in a package that
-  // exists to be imported; it is usually a helper under test.
-  // `bun check` is Bun's type checker, a subcommand like `bun test`; Knip reads
-  // the `check` after `bun` as a binary it cannot find.
-  "ignoreBinaries": ["check"],
+  // commitlint runs from the shared Lefthook hook and the shared CI workflow
+  // (jleveneur/config), and config-conventional is extended by the shared
+  // commitlint config: none of them is visible from this repository.
+  "ignoreDependencies": ["@commitlint/cli", "@commitlint/config-conventional"],
 
+  // An export used only inside its own file is usually a helper under test.
   "ignoreExportsUsedInFile": true
 }

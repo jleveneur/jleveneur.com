@@ -8,14 +8,6 @@
       "command": "bunx",
       "args": ["@playwright/mcp@latest", "--browser", "chromium"]
     },
-    "reui": {
-      "type": "http",
-      "url": "https://mcp.reui.io"
-    },
-    "shadcn": {
-      "command": "bunx",
-      "args": ["shadcn@latest", "mcp"]
-    },
     "linear": {
       "type": "http",
       "url": "https://mcp.linear.app/mcp"

@@ -1,6 +1,6 @@
 {
   "$schema": "https://react.doctor/schema/config.json",
-  "projects": ["apps/starter", "apps/portfolio", "packages/ui"],
+  "projects": ["."],
   "blocking": "error",
   "scope": "full",
   "share": false,
