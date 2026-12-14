@@ -6,13 +6,11 @@ on:
   pull_request:
     paths-ignore:
       - "apps/portfolio/**"
-      - "packages/agentcfg/**"
       - "README.md"
   push:
     branches: [main]
     paths-ignore:
       - "apps/portfolio/**"
-      - "packages/agentcfg/**"
       - "README.md"
 
 concurrency:

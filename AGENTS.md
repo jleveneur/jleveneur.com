@@ -38,7 +38,6 @@ the gate — do not treat a green hook as a substitute for `bun run check`.
 ```
 apps/starter       Next.js starter example (auth, organizations, oRPC), exported as apps/web
 apps/portfolio     Public site (brutalist homepage)
-packages/agentcfg  @jleveneur/agentcfg, the CLI published to npm
 packages/api       oRPC procedures and router
 packages/auth      Better Auth server and client
 packages/authz     Organization roles and the permissions they grant
@@ -62,9 +61,6 @@ The dependency direction is `env → db → auth → api → web`, with `authz` 
 `email` feeding `auth`, and `ui` depending on nothing internal. Keep it that
 way: a cycle between packages is a design error, not something to work around
 with a re-export.
-
-`packages/agentcfg` is published and imports no `@repo/*` package. It builds to
-`dist/` for Node 22.13 and later; see its README for releases.
 
 The starter (`apps/starter`, the other packages above, `tooling/` and the root
 configuration) is exported as a new repository with `bun run new-project <directory>`.
@@ -125,7 +121,7 @@ These fail `bun run check`, so there is no version of "just for now":
   Functions and variables: `camelCase`.
 - Tests sit beside the code as `*.test.ts` and run with `bun test`
   (`bun:test`; module mocks are `mock.module`, and `--isolate` keeps them to
-  their file) (`agentcfg`, a package published to npm, keeps `node --test` and `tsc`). Anything needing a live service is `*.integration.test.ts`,
+  their file). Anything needing a live service is `*.integration.test.ts`,
   which `test` skips and `test:integration` runs. Browser journeys live
   in `apps/starter/e2e/*.spec.ts` and `apps/portfolio/e2e/*.spec.ts`.
 - Bun installs, tests, type-checks (`bun check`), and runs the scripts

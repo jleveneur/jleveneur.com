@@ -56,17 +56,10 @@
     },
     {
       // engines is a floor, not a selection. The global "pin" strategy would
-      // rewrite ">=24.0.0" to the newest published Node, contradicting
-      // devEngines.runtime, which CI reads to install Node.
+      // rewrite ">=1.4.4" to the newest published Bun, contradicting
+      // devEngines.runtime and packageManager, which CI reads to install Bun.
       "matchDepTypes": ["engines"],
       "rangeStrategy": "replace"
-    },
-    {
-      // This Node is agentcfg's `engines` floor, installed on purpose to test the
-      // tarball on the oldest version it supports. It moves with `engines`.
-      "matchFileNames": [".github/workflows/agentcfg.yml"],
-      "matchDepNames": ["node"],
-      "enabled": false
     },
     {
       "matchDepTypes": ["devDependencies"],

@@ -21,7 +21,6 @@ const OVERRIDES = "package.overrides.json"
 // overlay brings the starter's CI), and the export itself.
 const EXCLUDED = [
   "apps/portfolio/",
-  "packages/agentcfg/",
   "deploy/",
   "docs/architecture.md",
   "templates/",
