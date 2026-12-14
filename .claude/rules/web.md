@@ -1,7 +1,8 @@
 ---
 description: Next.js app conventions — server components, forms, and permission display
-globs: apps/starter/src/**/*.tsx,apps/starter/src/**/*.ts
-alwaysApply: false
+paths:
+  - "apps/starter/src/**/*.tsx"
+  - "apps/starter/src/**/*.ts"
 ---
 
 # Web app
@@ -16,10 +17,10 @@ const form = useForm({
   defaultValues: { email: "", password: "" },
   validators: {
     onSubmit: schema,
-    onSubmitAsync: ({ value }) => submitToServer(() => authClient.signIn.email(value)),
+    onSubmitAsync: ({ value }) => submitToServer(() => authClient.signIn.email(value))
   },
-  onSubmit: () => router.push("/dashboard"),
-});
+  onSubmit: () => router.push("/dashboard")
+})
 ```
 
 The server call goes in `onSubmitAsync`, not in `onSubmit`. Better Auth reports
@@ -55,7 +56,7 @@ pattern in the app.
 ## A client-side permission check is cosmetic
 
 ```tsx
-const canDelete = role?.authorize({ post: ["delete"] }).success ?? false;
+const canDelete = role?.authorize({ post: ["delete"] }).success ?? false
 ```
 
 That decides whether a control renders. The server checks the same permission on

@@ -49,8 +49,8 @@ tooling/*          Lint, Tailwind, and tsconfig configuration
 scripts/           Repository setup scripts, run from package.json
 ```
 
-Editor agents get more here: `.cursor/rules/` carries per-area conventions that
-attach to the files they govern, and `.agents/skills/verify` documents how to
+Claude Code gets more here: `.claude/rules/` carries per-area conventions that
+attach to the files they govern, and `.claude/skills/verify` documents how to
 run the two suites that need a database.
 
 The dependency direction is `env → db → auth → api → web`, with `authz` and
