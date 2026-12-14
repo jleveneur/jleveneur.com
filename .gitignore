@@ -43,8 +43,6 @@ Thumbs.db
 *.log
 npm-debug.log*
 
-# Per-developer Cursor overrides. The shared config is committed.
-.cursor/mcp.local.json
 
 # Next.js writes this on `next dev`. Repo instructions live in /AGENTS.md.
 apps/starter/AGENTS.md

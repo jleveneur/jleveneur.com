@@ -1,7 +1,8 @@
 ---
 description: Drizzle schema and migration conventions
-globs: packages/db/**/*.ts,packages/db/migrations/**
-alwaysApply: false
+paths:
+  - "packages/db/**/*.ts"
+  - "packages/db/migrations/**"
 ---
 
 # Database

@@ -1,19 +1,22 @@
 ---
 description: oRPC procedures, tenant scoping, and when to use authClient instead
-globs: packages/api/**/*.ts,packages/auth/**/*.ts,packages/authz/**/*.ts,apps/starter/src/app/api/**
-alwaysApply: false
+paths:
+  - "packages/api/**/*.ts"
+  - "packages/auth/**/*.ts"
+  - "packages/authz/**/*.ts"
+  - "apps/starter/src/app/api/**"
 ---
 
 # API and auth
 
 ## Compose the guarantee, do not restate it
 
-| Builder | Guarantees |
-| --- | --- |
-| `publicProcedure` | nothing |
-| `protectedProcedure` | a signed-in `context.user` |
-| `orgProcedure` | an active `context.organizationId` |
-| `requirePermission({ post: ["delete"] })` | the caller's role grants it |
+| Builder                                   | Guarantees                         |
+| ----------------------------------------- | ---------------------------------- |
+| `publicProcedure`                         | nothing                            |
+| `protectedProcedure`                      | a signed-in `context.user`         |
+| `orgProcedure`                            | an active `context.organizationId` |
+| `requirePermission({ post: ["delete"] })` | the caller's role grants it        |
 
 New permissions go in `packages/authz`, never inline in a handler. Authorization
 is asked of Better Auth (`auth.api.hasPermission`) rather than re-derived from
@@ -24,10 +27,12 @@ source of truth.
 
 ```ts
 // ✅ the permission check and the scope are both required
-await db.delete(post).where(and(eq(post.id, input.id), eq(post.organizationId, context.organizationId)));
+await db
+  .delete(post)
+  .where(and(eq(post.id, input.id), eq(post.organizationId, context.organizationId)))
 
 // ❌ an admin of one tenant can delete another tenant's row by guessing an id
-await db.delete(post).where(eq(post.id, input.id));
+await db.delete(post).where(eq(post.id, input.id))
 ```
 
 ## Anything that changes the session goes through `authClient`, not oRPC
