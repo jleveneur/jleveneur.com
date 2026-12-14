@@ -6,7 +6,6 @@ dist/
 out/
 build/
 .next/
-.turbo/
 *.tsbuildinfo
 
 # Test output
@@ -45,6 +44,4 @@ npm-debug.log*
 
 
 # Next.js writes this on `next dev`. Repo instructions live in /AGENTS.md.
-apps/starter/AGENTS.md
-apps/portfolio/AGENTS.md
 next-env.d.ts

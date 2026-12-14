@@ -1,12 +1,23 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "extends": "./tooling/typescript/node.json",
-  // No `baseUrl` anywhere in this repo: oxlint's type-aware backend (tsgolint,
-  // built on typescript-go) does not support it. Each package owns its own
-  // tsconfig; this one covers the root-level scripts and configs.
+  // The shared base (jleveneur/config): strict, bundler resolution, no emit.
+  // No `baseUrl`: oxlint's type-aware backend (tsgolint, built on
+  // typescript-go) does not support it.
+  "extends": "@jleveneur/config/tsconfig/next.json",
   "compilerOptions": {
-    "tsBuildInfoFile": "node_modules/.cache/tsconfig.root.tsbuildinfo"
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["scripts/**/*.ts", "*.config.ts"],
-  "exclude": ["node_modules", "apps", "packages", "tooling"]
+  "include": [
+    "next-env.d.ts",
+    "*.config.ts",
+    "scripts/**/*.ts",
+    "e2e/**/*.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
 }

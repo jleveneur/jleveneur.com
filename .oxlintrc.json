@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
-  "extends": ["./tooling/oxlint/base.json"],
+  "extends": ["./node_modules/@jleveneur/config/oxlint/base.json"],
   // JS plugins are alpha in Oxlint and are resolved from this file, not from
   // an extended config. Settings are read from the root config only.
   "jsPlugins": ["@shadcn/lint"],
@@ -11,12 +11,6 @@
   },
   // Extends does not always merge ignorePatterns into the root config.
   "ignorePatterns": ["**/next-env.d.ts"],
-  "settings": {
-    "shadcn": {
-      // Matches `aliases.ui` in apps/starter/components.json and the @repo/ui export.
-      "ui": "@repo/ui/components"
-    }
-  },
   "rules": {
     // Call sites may place a component (width, margin, flex). They may not
     // restyle it. Spacing, including `gap-*` on CardContent, stays on a plain
@@ -33,9 +27,9 @@
 
   "overrides": [
     {
-      // App packages declare `@/*` → `./src/*` (no `baseUrl`).
-      // Parent-relative imports are the pattern the alias exists to replace.
-      "files": ["apps/starter/src/**", "apps/portfolio/src/**"],
+      // `@/*` is `./src/*` (no `baseUrl`). Parent-relative imports are the
+      // pattern the alias exists to replace.
+      "files": ["src/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -68,17 +62,10 @@
       }
     },
     {
-      // The portfolio does not use @repo/ui: its brutalist palette and offset
-      // shadows are its own design, not an escape from the design system.
-      "files": ["apps/portfolio/src/**"],
+      // The site has no design-system package: its palette and offset shadows
+      // are its own design, not an escape from one.
+      "files": ["src/**"],
       "rules": {
-        "shadcn/no-arbitrary-values": "off"
-      }
-    },
-    {
-      "files": ["packages/ui/src/components/**"],
-      "rules": {
-        "shadcn/no-restyle": "off",
         "shadcn/no-arbitrary-values": "off"
       }
     }

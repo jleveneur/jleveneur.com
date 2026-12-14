@@ -1,20 +1,32 @@
-# Julien Leveneur
+# jleveneur.com
 
-Full-stack developer building web apps with TypeScript and React.
+Julien Leveneur's site: a bilingual Next.js app (French at `/`, English at
+`/en`) whose pages are prerendered, with a contact form that sends through
+Resend. It runs as a container on a VPS, behind Caddy.
 
-## About
+## Develop
 
-- Building web projects and sharpening my full-stack skills
-- Interested in modern front-end tooling, APIs, and clean architecture
-- Happy to chat about TypeScript, React, Node.js, or web dev in general
+```bash
+bun install
+bun run dev        # http://localhost:3001
+bun run check      # format, lint, typecheck, Knip, React Doctor, unit tests
+bun run test:e2e   # builds and starts the site, then drives it in Chromium
+```
 
-## Stack
+Without `RESEND_API_KEY`, contact messages go to `.mail/` instead of being
+sent.
 
-TypeScript · React · Next.js · Node.js · NestJS · PostgreSQL · Docker
+## Ship
 
-## Connect
+Merging to `main` deploys nothing. release-please keeps a release pull request
+open with the next version and its CHANGELOG.md entry, worked out from the
+Conventional Commits since the last release; merging it publishes
+`site@v<version>`, and [deploy.yml](.github/workflows/deploy.yml) builds the
+image, pushes it to GHCR and starts it on the VPS. Roll back with
+`gh workflow run deploy.yml -f ref=<older release or commit>`.
 
-- [LinkedIn](https://www.linkedin.com/in/jleveneur)
-- [Website](https://jleveneur.com)
-- [Email](mailto:jleveneur.pro@gmail.com)
-- [X](https://x.com/jleveneur_)
+The production values live in the repository's `production` environment,
+pushed from a local file with [deploy/github-env.sh](deploy/github-env.sh). The
+workflows and the shared configuration come from
+[jleveneur/config](https://github.com/jleveneur/config); the server, its shared
+services and the deploy account are in jleveneur/vps.
