@@ -71,7 +71,6 @@
   "files.associations": {
     "*.css": "tailwindcss",
     ".oxlintrc.json": "jsonc",
-    ".oxfmtrc.json": "jsonc",
     "turbo.json": "jsonc"
   },
 

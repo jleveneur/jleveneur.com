@@ -17,7 +17,7 @@
         "@commitlint/cli": "21.2.3",
         "@commitlint/config-conventional": "21.2.3",
         "@commitlint/types": "21.2.3",
-        "@jleveneur/config": "github:jleveneur/config#v1.1.0",
+        "@jleveneur/config": "github:jleveneur/config#v1.2.0",
         "@playwright/test": "1.63.0",
         "@shadcn/lint": "0.2.0",
         "@tailwindcss/postcss": "4.3.3",
@@ -201,7 +201,7 @@
 
     "@img/sharp-win32-x64": ["@img/sharp-win32-x64@0.35.4", "", { "os": "win32", "cpu": "x64" }, "sha512-XtmnYhBcrORsJ4XJngyzr/EWP0hRZLAZRFaApdKuviyqF78+ylxh2y06ZmtULAMOnObJ3ucpN0AcwSWnMowTRg=="],
 
-    "@jleveneur/config": ["@jleveneur/config@github:jleveneur/config#4cc74e5", {}, "jleveneur-config-4cc74e5", "sha512-xkhVNyYDLAYrZrDgDQd9KFY9f/8pAXxzi6miEFLcyu5cgYK2m0Lt7CIXUsKIAqtBnJxUjeq2rM6ElZwIGZwRkw=="],
+    "@jleveneur/config": ["@jleveneur/config@github:jleveneur/config#468c596", {}, "jleveneur-config-468c596", "sha512-MZqNoxuaGCJGXPO79W49g4DWGfT5ebt/jQGlp9AHvFfu3f72GDjWOEBML9B+DWzKDb8NhGuLrwNTPjVOf2IVng=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "1.5.5", "@jridgewell/trace-mapping": "0.3.31" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
